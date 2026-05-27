@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Shreya ✨</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div id="emoji-background-ambient" class="ambient-layer"></div>
+
+  <div id="lock-screen" class="screen active-screen">
+    <div class="login-box">
+      <div class="heart-icon">✨</div>
+      <h2>For Your Eyes Only</h2>
+      <p>Enter our special date to unlock your surprise.</p>
+      <input type="text" id="password-input" placeholder="DD-MM-YYYY" autocomplete="off">
+      <button id="unlock-btn">Unlock</button>
+      <p id="error-msg" class="hidden">Oops! That's not the date. Hint: 08-08-2008 😉</p>
+    </div>
+  </div>
+
+  <div id="chapter-1-screen" class="screen hidden">
+    <div class="indicator"></div>
+    <nav>
+      <div class="nav-left">
+        <span class="sparkle-icon">✨</span>
+        <div class="chapter-nav-title">Chapter 1: Little Moments</div>
+      </div>
+    </nav>
+
+    <div id="demo"></div>
+
+    <div class="details" id="details-even">
+      <div class="place-box"><div class="text"></div></div>
+      <div class="title-box-1"><div class="title-1"></div></div>
+      <div class="title-box-2"><div class="title-2"></div></div>
+      <div class="desc"></div>
+      <div class="cta"><button class="discover next-stage-btn" style="display:none;"></button></div>
+    </div>
+    <div class="details" id="details-odd">
+      <div class="place-box"><div class="text"></div></div>
+      <div class="title-box-1"><div class="title-1"></div></div>
+      <div class="title-box-2"><div class="title-2"></div></div>
+      <div class="desc"></div>
+      <div class="cta"><button class="discover next-stage-btn" style="display:none;"></button></div>
+    </div>
+
+    <div class="pagination" id="pagination">
+      <div class="arrow arrow-left">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" /></svg>
+      </div>
+      <div class="arrow arrow-right">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+      </div>
+      <div class="aesthetic-text-column" id="aesthetic-text-col">SHREYA ✨</div>
+    </div>
+    <div class="cover"></div>
+  </div>
+
+  <div id="chapter-2-screen" class="screen hidden">
+    <nav><div class="nav-left">✨ Chapter 2: Your Vibe & Energy</div></nav>
+    <div class="polaroid-container">
+      <p class="stack-hint">Tap Tap Tap....</p>
+      <div class="stack-wrapper" id="polaroid-stack"></div>
+      <div class="polaroid-caption-box">
+        <p id="polaroid-caption">Click the photo stack to start exploring...</p>
+      </div>
+      <button id="to-chapter-3-btn" class="discover hidden">Continue Journey 🚀</button>
+    </div>
+  </div>
+
+  <div id="chapter-3-screen" class="screen hidden">
+    <nav><div class="nav-left">✨ Chapter 3: In My Thoughts</div></nav>
+    <div class="grid-container">
+      <p class="grid-hint">Tap each frame to uncover a hidden note...</p>
+      <div class="matrix-bento-grid" id="matrix-grid"></div>
+      <button id="to-conclusion-btn" class="discover hidden">One Last Thing... 💝</button>
+    </div>
+    
+    <div id="grid-modal" class="modal hidden">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-img-wrap">
+          <img id="modal-img" src="" alt="Shreya">
+        </div>
+        <p id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="heart-screen" class="screen hidden">
+    <nav><div class="nav-left">✨ Chapter 4: Shaped By Memories</div></nav>
+    <div class="heart-gallery-wrapper">
+      
+      <div class="heart-gallery" id="heart-gallery"></div>
+
+      <div class="text-container">
+        <p class="typed-paragraph" id="typewriter-text"></p>
+        <button id="to-final-letter-btn" class="discover hidden">Read My Letter 🌸</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="conclusion-screen" class="screen hidden">
+    <div class="letter-container">
+      <div class="heart-icon">🌸</div>
+      <h1>To Shreya, From The Heart</h1>
+      <div class="letter-text">
+        <p>Hey Shreya,</p>
+        <p>I wanted to build something completely personalized and unique for you, just to put a genuine smile on your face and remind you of how incredibly incredible you are.</p>
+        <p>Looking through all these photos reminds me of how much natural energy, warmth, and brightness you bring into my world. Your laugh completely changes the atmosphere of any room you walk into, and your presence is something I've come to look forward to and appreciate more than you probably realize.</p>
+        <p>We've shared so many wonderful conversations, inside jokes, and little moments that mean the absolute world to me. You have this rare capability to bring out the absolute best version of everyone around you, especially me.</p>
+        <p>Thank you for simply being such an awesome, inspiring person. I'm incredibly grateful to have you in my life, and I look forward to making a whole lot more memories with you down the road. You deserve the absolute world. ✨</p>
+      </div>
+      <button class="restart-btn" onclick="location.reload()">Replay Our Story</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

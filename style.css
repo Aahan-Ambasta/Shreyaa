@@ -1,0 +1,316 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap");
+
+body {
+  margin: 0; background-color: #0e0909; color: #FFFFFFDD;
+  position: relative; overflow: hidden; font-family: "Inter", sans-serif;
+  -webkit-tap-highlight-color: transparent; width: 100vw; height: 100vh;
+}
+
+/* SCREEN APPLICATION STYLES */
+.screen { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; transition: opacity 0.5s ease; z-index: 5; }
+.hidden { display: none !important; }
+.active-screen { display: block; opacity: 1; }
+
+/* AMBIENT BACKGROUND SYSTEM */
+.ambient-layer { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; overflow: hidden; }
+.floating-emoji { position: absolute; bottom: -50px; font-size: 20px; opacity: 0.3; pointer-events: none; }
+.heart-tap-particle { position: absolute; pointer-events: none; font-size: 24px; z-index: 9999; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3)); }
+
+nav {
+  position: fixed; left: 0; top: 0; right: 0; z-index: 50; display: flex;
+  align-items: center; justify-content: space-between; padding: 20px; font-weight: 500;
+}
+.nav-left { display: flex; align-items: center; gap: 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; color: #f3be53; }
+
+/* REUSABLE ACTION INTERFACE BUTTONS */
+.discover {
+  border: none; background-color: #ecad29; height: 46px; border-radius: 99px;
+  color: #ffffff; padding: 0 35px; font-size: 13px; text-transform: uppercase; cursor: pointer; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(236, 173, 41, 0.4); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.discover:hover { transform: scale(1.05); background-color: #f5bc42; }
+
+/* PAGE 1: LOCK CONTROL SCREEN */
+#lock-screen { background: radial-gradient(circle at center, #1f1111 0%, #060303 100%); display: flex; justify-content: center; align-items: center; z-index: 999; }
+.login-box {
+  background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  padding: 35px 25px; border-radius: 24px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.06);
+  max-width: 340px; width: 85%; box-shadow: 0 20px 50px rgba(0,0,0,0.6); z-index: 10;
+}
+.heart-icon { font-size: 45px; margin-bottom: 10px; animation: heartbeat 1.8s infinite; text-shadow: 0 0 15px rgba(236,173,41,0.4); }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.login-box h2 { font-family: 'Oswald', sans-serif; letter-spacing: 1px; margin: 0 0 8px 0; font-size: 26px; color: #fff; }
+.login-box p { font-size: 13px; color: #a69a9a; margin-bottom: 5px; }
+.login-box input {
+  width: 80%; padding: 14px; margin: 20px 0; border-radius: 50px; border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0,0,0,0.3); color: white; text-align: center; font-size: 16px; outline: none; letter-spacing: 2px; font-weight: 600;
+}
+.login-box button {
+  background: #ecad29; border: none; padding: 14px; border-radius: 50px; color: white; font-weight: 700; cursor: pointer; width: 90%; font-size: 15px; text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* PAGE 2: OPTIMIZED CINEMATIC PHOTO REVELATION SYSTEM */
+.card { position: absolute; left: 0; top: 0; background-position: center; background-size: cover; box-shadow: 0 15px 40px rgba(0,0,0,0.8); opacity: 1 !important; filter: none !important; }
+.card-content { position: absolute; left: 0; top: 0; color: #FFFFFFDD; padding-left: 10px; pointer-events: none; opacity: 1 !important; }
+.content-place { margin-top: 4px; font-size: 10px; font-weight: 600; color: #ecad29; text-transform: uppercase; }
+.content-title-1, .content-title-2 { font-weight: 600; font-size: 14px; font-family: "Oswald", sans-serif; text-transform: uppercase; }
+.content-start { width: 15px; height: 2px; background-color: #ecad29; }
+
+.details { z-index: 22; position: absolute; top: 14%; left: 24px; right: 24px; pointer-events: none; }
+.details .place-box { height: 35px; overflow: hidden; }
+.details .place-box .text { padding-top: 8px; font-size: 13px; color: #ecad29; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.details .title-1, .details .title-2 { font-weight: 600; font-size: 38px; font-family: "Oswald", sans-serif; line-height: 1.1; color: #fff; text-transform: uppercase; }
+.details .title-box-1, .details .title-box-2 { margin-top: 2px; height: 45px; overflow: hidden; }
+.details > .desc { margin-top: 14px; font-size: 14px; line-height: 1.6; color: #e2d7d7; text-shadow: 0 3px 6px rgba(0,0,0,0.8); pointer-events: auto; background: rgba(14,9,9,0.4); padding: 10px; border-radius: 12px; backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.details > .cta { margin-top: 25px; pointer-events: auto; }
+
+.pagination { position: absolute; display: inline-flex; align-items: center; z-index: 60; bottom: 40px; }
+.pagination > .arrow { width: 46px; height: 46px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.2); display: grid; place-items: center; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); }
+.pagination > .arrow:nth-child(2) { margin-left: 12px; }
+.pagination > .arrow svg { width: 20px; height: 20px; color: #fff; }
+.pagination .aesthetic-text-column { margin-left: 20px; color: #ffffff77; font-family: 'Oswald', sans-serif; letter-spacing: 3px; font-size: 16px; font-weight: 600; border-left: 2px solid #ecad29; padding-left: 15px; height: 24px; display: flex; align-items: center; }
+.cover { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; background-color: #0e0909; z-index: 100; }
+.indicator { position: fixed; left: 0; right: 0; top: 0; height: 4px; z-index: 60; background-color: #ecad29; }
+
+/* PAGE 3: FLYAWAY POLAROID SYSTEM ARCHITECTURE */
+#chapter-2-screen { background: radial-gradient(circle at center, #1b1212 0%, #0a0606 100%); }
+.polaroid-container { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 0 20px 0; box-sizing: border-box; }
+.stack-wrapper { position: relative; width: 250px; height: 310px; margin: 20px 0; perspective: 1000px; cursor: pointer; }
+.polaroid-card {
+  position: absolute; width: 100%; height: 100%; background: #ffffff; padding: 12px 12px 28px 12px; box-sizing: border-box;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5); border-radius: 4px; transform-origin: center bottom; transition: transform 0.3s ease; pointer-events: none;
+  opacity: 1 !important; filter: none !important;
+}
+.stack-wrapper:active .polaroid-card:first-child { transform: scale(0.97) translateY(2px); }
+.polaroid-card img { width: 100%; height: 85%; object-fit: cover; border-radius: 2px; opacity: 1 !important; filter: none !important; }
+.polaroid-frame-pin { text-align: center; font-family: 'Oswald', sans-serif; color: #222; font-size: 15px; margin-top: 10px; letter-spacing: 1px; font-weight: 600; }
+.polaroid-caption-box { width: 85%; max-width: 360px; text-align: center; height: 70px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; z-index: 10; }
+#polaroid-caption { font-size: 14px; line-height: 1.6; color: #ebdcdc; font-style: italic; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+
+/* PAGE 4: INTERACTIVE BENTO MATRIX GRID (FORCE FULL VISIBILITY) */
+#chapter-3-screen { 
+  background: #0b0808; 
+  overflow-y: auto; 
+  overflow-x: hidden; 
+  padding: 80px 16px 40px 16px; 
+  box-sizing: border-box; 
+  height: 100vh; 
+  width: 100vw; 
+  max-width: 100%;
+}
+.grid-container { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  width: 100%; 
+  max-width: 100%;
+}
+.matrix-bento-grid { 
+  display: grid; 
+  grid-template-columns: repeat(2, 1fr); 
+  grid-auto-rows: 150px; 
+  grid-auto-flow: dense; 
+  gap: 14px; 
+  width: 100%; 
+  max-width: 440px; 
+  margin: 20px 0; 
+  box-sizing: border-box;
+}
+.grid-card {
+  border-radius: 20px; 
+  overflow: hidden; 
+  position: relative; 
+  background: #161212;
+  border: 1px solid rgba(255, 255, 255, 0.08); 
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  grid-column: span 1;
+  grid-row: span 1;
+  width: 100%;
+  height: 100%;
+  opacity: 1 !important;        /* Strips any transparency from unrevealed states */
+  filter: none !important;        /* Prevents JS or CSS from blurring or darkening */
+}
+
+/* Dimensional mapping layouts */
+.grid-card.normal { grid-column: span 1; grid-row: span 1; }
+.grid-card.tall   { grid-column: span 1; grid-row: span 2; }
+.grid-card.wide   { grid-column: span 2; grid-row: span 1; }
+
+.grid-card img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+  display: block;
+  transition: transform 0.5s ease; 
+  opacity: 1 !important;                /* Guarantees image is fully visible */
+  filter: brightness(1) !important;     /* Forces full photo brightness */
+}
+.grid-card:hover img, .grid-card:active img { transform: scale(1.05); }
+
+/* Force neutralizes any dark overlay veils or click-to-reveal masks generated dynamically */
+.grid-card::before, .grid-card::after, .grid-card .unrevealed, .grid-card .mask {
+  display: none !important;
+  opacity: 0 !important;
+  background: transparent !important;
+}
+
+.grid-overlay-tag { 
+  position: absolute; 
+  top: 12px; 
+  left: 12px; 
+  background: rgba(14,9,9,0.85); 
+  padding: 4px 10px; 
+  border-radius: 30px; 
+  font-size: 10px; 
+  font-weight: 700; 
+  color: #ecad29; 
+  backdrop-filter: blur(6px); 
+  -webkit-backdrop-filter: blur(6px); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  letter-spacing: 0.5px; 
+  z-index: 10;
+}
+
+/* RECONFIGURED DIALOG MODAL (LIGHTBOX) */
+.modal { position: fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(6,4,4,0.92); z-index: 2000; display: flex; justify-content: center; align-items: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); opacity: 0; transition: opacity 0.35s ease; }
+.modal-content { background: #140f0f; border: 1px solid rgba(255,255,255,0.08); width: 88%; max-width: 350px; padding: 14px; border-radius: 24px; text-align: center; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,0.7); }
+.modal-img-wrap { width: 100%; max-height: 330px; overflow: hidden; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); }
+.modal-content img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 1 !important; filter: none !important; }
+.modal-content p { font-size: 14px; line-height: 1.6; color: #e6dede; margin: 15px 0 5px 0; font-style: italic; padding: 0 6px; }
+.close-modal { position: absolute; top: -45px; right: 5px; font-size: 36px; color: #ffffff99; cursor: pointer; transition: 0.2s; }
+.close-modal:hover { color: #fff; }
+
+/* NEW CHAPTER 4: HEART POLAROID SYSTEM ARCHITECTURE */
+#heart-screen { 
+  background: radial-gradient(circle at center, #1b1212 0%, #0a0606 100%); 
+  overflow-y: auto; 
+  padding: 80px 16px 40px 16px; 
+  box-sizing: border-box; 
+  height: 100vh; 
+}
+.heart-gallery-wrapper { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  width: 100%; 
+  max-width: 380px; 
+  margin: 0 auto; 
+}
+.heart-gallery { 
+  position: relative; 
+  width: 360px; 
+  height: 370px; 
+  margin-bottom: 25px; 
+}
+
+/* Mini Polaroid Cards inside the heart configuration grid */
+.polaroid {
+  position: absolute; 
+  width: 75px; 
+  height: 92px; 
+  background-color: #ffffff; 
+  padding: 4px 4px 14px 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); 
+  border-radius: 2px; 
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0.3s ease; 
+  z-index: 2;
+  opacity: 1 !important;
+  filter: none !important;
+}
+.polaroid:active { 
+  transform: scale(1.25) !important; 
+  z-index: 50; 
+}
+.photo-frame { 
+  width: 100%; 
+  height: 100%; 
+  background-size: cover; 
+  background-position: center; 
+  background-color: #222; 
+  border-radius: 1px; 
+  opacity: 1 !important;
+  filter: brightness(1) !important;
+}
+
+/* Coordinate Mapping for a clean Heart shape layout */
+.p0 { left: 65px;  top: 15px;  transform: rotate(-8deg); }
+.p1 { left: 215px; top: 15px;  transform: rotate(10deg); }
+.p2 { left: 15px;  top: 85px;  transform: rotate(-12deg); }
+.p3 { left: 100px; top: 90px;  transform: rotate(5deg); }
+.p4 { left: 180px; top: 90px;  transform: rotate(-6deg); }
+.p5 { left: 265px; top: 85px;  transform: rotate(14deg); }
+.p6 { left: 45px;  top: 175px; transform: rotate(-10deg); }
+.p7 { left: 140px; top: 180px; transform: rotate(4deg); }
+.p8 { left: 235px; top: 175px; transform: rotate(12deg); }
+.p9 { left: 140px; top: 265px; transform: rotate(-5deg); }
+
+/* Dynamic Text Typewriter styling setup */
+.text-container { 
+  width: 100%; 
+  padding: 0 10px; 
+  min-height: 120px; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+}
+.typed-paragraph { 
+  font-size: 14px; 
+  line-height: 1.6; 
+  color: #dfd3d3; 
+  text-align: center; 
+  margin: 0 0 20px 0; 
+}
+.typed-paragraph::after { 
+  content: '|'; 
+  color: #ecad29; 
+  animation: blink-cursor 0.8s infinite; 
+}
+@keyframes blink-cursor { 
+  0%, 100% { opacity: 1; } 
+  50% { opacity: 0; } 
+}
+
+/* PAGE 5: EMOTIONALLY CHARGED CONCLUSION VIEWPORT */
+#conclusion-screen { background: linear-gradient(145deg, #160d0d 0%, #050303 100%); display: flex; justify-content: center; align-items: center; opacity: 0; overflow-y: auto; padding: 40px 0; }
+.letter-container { background: rgba(255, 255, 255, 0.01); padding: 40px 24px; border-radius: 28px; border: 1px solid rgba(255, 255, 255, 0.04); max-width: 460px; width: 86%; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.6); margin: auto; backdrop-filter: blur(10px); }
+.letter-container h1 { font-family: 'Oswald', sans-serif; letter-spacing: 0.5px; margin-bottom: 25px; color: #ecad29; font-size: 25px; font-weight: 600; }
+.letter-text { text-align: left; line-height: 1.8; font-size: 14px; color: #dfd3d3; margin-bottom: 35px; }
+.letter-text p { margin: 0 0 16px 0; }
+.restart-btn { background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 35px; border-radius: 50px; cursor: pointer; transition: 0.3s; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.restart-btn:hover { background: #fff; color: #000; }
+
+/* DESKTOP MEDIA QUERIES */
+@media (min-width: 768px) {
+  nav { padding: 30px 45px; }
+  .nav-left { font-size: 15px; }
+  .details { top: 24%; left: 70px; width: 550px; }
+  .details .title-1, .details .title-2 { font-size: 65px; }
+  .details .title-box-1, .details .title-box-2 { height: 75px; }
+  .details > .desc { font-size: 16px; max-width: 460px; padding: 0; background: transparent; backdrop-filter: none; }
+  .pagination { left: 70px; bottom: 50px; }
+  
+  .matrix-bento-grid { 
+    grid-template-columns: repeat(4, 1fr); 
+    grid-auto-rows: 175px; 
+    max-width: 850px; 
+    gap: 18px; 
+    margin: 30px 0; 
+  }
+  .grid-card.normal { grid-column: span 1; grid-row: span 1; }
+  .grid-card.wide { grid-column: span 2; grid-row: span 1; }
+  .grid-card.tall { grid-column: span 1; grid-row: span 2; }
+  
+  .stack-wrapper { width: 280px; height: 350px; }
+  .polaroid-caption-box { max-width: 480px; }
+  #polaroid-caption { font-size: 16px; }
+  
+  .heart-gallery-wrapper { max-width: 500px; }
+  .heart-gallery { transform: scale(1.15); margin-bottom: 50px; margin-top: 20px; }
+  .typed-paragraph { font-size: 16px; }
+
+  .letter-container { padding: 55px 45px; max-width: 600px; }
+  .letter-container h1 { font-size: 34px; }
+  .letter-text { font-size: 16px; }
+}
